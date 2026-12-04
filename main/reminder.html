@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+:root{--bg:#ffffff;--ink:#1a1f2b;--mute:#6b7385;--line:#dfe3ea;--acc:#0f766e;--accInk:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1c2028;--ink:#eceff4;--mute:#98a1b3;--line:#323847;--acc:#2dd4bf;--accInk:#06201d}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+.card{margin:6px;height:calc(100% - 12px);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.k{font-size:12px;color:var(--mute)}.t{font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row{display:flex;gap:8px;margin-top:auto}
+button{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 10px;cursor:pointer}
+button:hover{background:rgba(127,127,127,.12)}button.p{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:600}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<div class="card"><div class="k" id="k">Pengingat tugas</div><div class="t" id="t"></div>
+<div class="row"><button class="p" id="done">Selesai</button><button id="snz">Tunda 15 menit</button><button id="open">Buka</button><button id="x" style="margin-left:auto" aria-label="Tutup">Tutup</button></div></div>
+<script>
+let cur=null;const $=(i)=>document.getElementById(i);
+window.lf.on('reminder-show',(p)=>{cur=p;$('t').textContent=p.title;$('k').textContent=p.due?('Tenggat '+p.due):'Pengingat tugas';});
+const act=(a)=>window.lf.invoke('reminder:action',cur&&cur.id,a);
+$('done').onclick=()=>act('done');$('snz').onclick=()=>act('snooze');$('open').onclick=()=>act('open');$('x').onclick=()=>act('close');
+window.lf.invoke('reminder:ready');
+</script></body></html>
