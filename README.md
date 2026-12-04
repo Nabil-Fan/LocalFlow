@@ -1,5 +1,7 @@
 # LocalFlow
 
+karna gw malas langganan notion, jadi gw buat app sendiri
+
 Aplikasi desktop Windows: To-Do List + catatan berbasis blok (ala Notion), 100% offline.
 
 ## Memakai
